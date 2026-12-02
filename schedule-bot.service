@@ -1,0 +1,21 @@
+[Unit]
+Description=VK Schedule Bot — Nevskaya Akvarel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+Group=botuser
+WorkingDirectory=/opt/schedule-bot
+EnvironmentFile=/opt/schedule-bot/.env
+ExecStart=/opt/schedule-bot/.venv/bin/python /opt/schedule-bot/bot.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
